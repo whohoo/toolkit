@@ -1,0 +1,31 @@
+name: Build and Deploy
+
+on:
+  tag:
+    types: [created]
+
+jobs:
+  build-and-deploy:
+    runs-on: gitee-runner
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build
+        run: npm run build
+
+      - name: Deploy to Gitee Pages
+        uses: chatgpt-center/gitee-pages-action@v1
+        with:
+          gitee-token: ${{ secrets.MY_TOKEN }}
+          branch: gh-pages
+          # 静态文件在 .next 目录，Next.js 输出目录
+          directory: out
