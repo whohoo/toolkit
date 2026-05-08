@@ -1,0 +1,8 @@
+{
+  "git": {
+    "deploymentEnabled": false
+  },
+  "deployments": {
+    "triggerDeploymentOnTag": true
+  }
+}
