@@ -1,8 +1,9 @@
 {
   "git": {
-    "deploymentEnabled": false
-  },
-  "deployments": {
-    "triggerDeploymentOnTag": true
+    "deploymentEnabled": {
+      "main": true,
+      "master": true,
+      "*": false
+    }
   }
 }
